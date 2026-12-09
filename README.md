@@ -12,7 +12,7 @@ This repository runs the firmware's own filter code on a computer, feeds it synt
 
 | File | Runs on | What it does |
 |---|---|---|
-| `firmware_filter.py` | Computer | The signal-processing classes copied from the firmware (Appendix X of the report): median filters, stillness detector, gravity/gyro-bias EKF and low-pass filter. Hardware calls (I²C, LED pins) are left out; the logic and constants are unchanged. |
+| `firmware_filter.py` | Computer | The signal-processing classes copied from the firmware (Appendix E of the report): median filters, stillness detector, gravity/gyro-bias EKF and low-pass filter. Hardware calls (I²C, LED pins) are left out; the logic and constants are unchanged. |
 | `run_sim.py` | Computer | Generates synthetic IMU data for six test cases, runs it through the filter, prints summary results and saves full time histories to `traces.json`. |
 | `drive_metrics.py` | Computer | Computes steady-state error and false-LED statistics for the 90 s drive-cycle case. |
 | `make_figures.py` | Computer | Draws the three report figures from `traces.json`. |
@@ -100,7 +100,7 @@ The simulation was built alongside the firmware and used to check each filter ch
 1. **Tilt compensation.** The first firmware subtracted a fixed gravity offset, so tilting the car 20° read as about 3.4 m/s² of acceleration. A gravity tracker driven by the gyroscope was added, and the simulated 20° tilt dropped below 0.1 m/s².
 2. **Gyroscope range.** On the bench, holding the car at 90° left about 8 m/s² of false acceleration. The simulation reproduced this: the gyroscope's ±250 °/s range saturated during a quick hand flip, so the tilt estimate stopped short. The range was raised to ±2000 °/s, and a plausibility check was added that re-aligns the tilt estimate after 3 s of sustained "acceleration" or when the gyroscope saturates.
 3. **Extended Kalman filter.** The simple gravity tracker was replaced by an EKF that estimates both the gravity direction and the gyroscope bias. In the first EKF version, learning the bias during hard acceleration drove it to about −8 °/s. Bias learning was then limited to still or gentle-motion periods (below 0.3 m/s²).
-4. **Current version.** For the report, the filter classes were transcribed from the final firmware (Appendix X) into `firmware_filter.py`, and the test cases were re-run with fixed seeds so the published numbers can be reproduced.
+4. **Current version.** For the report, the filter classes were transcribed from the final firmware (Appendix E) into `firmware_filter.py`, and the test cases were re-run with fixed seeds so the published numbers can be reproduced.
 
 ## Limitations
 
